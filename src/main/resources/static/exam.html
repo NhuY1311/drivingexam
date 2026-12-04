@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thi lý thuyết sát hạch - Hạng A1 &amp; A</title>
+  <link rel="stylesheet" href="/css/classic-exam.css">
+</head>
+<body>
+  <div class="exam-viewport">
+    <div class="exam-main-row">
+      <!-- Left Main Column -->
+      <div class="exam-left-pane">
+        <!-- White Question Area -->
+        <div class="question-box">
+          <div class="question-header-row">
+            <h2 class="question-title" id="questionText">Đang tải đề thi...</h2>
+          </div>
+
+          <div class="question-image-wrap" id="questionImageWrap" style="display:none;">
+            <img id="questionImage" src="" alt="Hình minh họa câu hỏi">
+          </div>
+
+          <div class="answers-grid" id="answersContainer"></div>
+        </div>
+
+        <!-- Red Remaining Time Progress Bar -->
+        <div class="red-progress-track">
+          <div class="red-progress-fill" id="progressFill" style="width:100%;"></div>
+          <div class="red-progress-label" id="progressLabel">100%</div>
+        </div>
+
+        <!-- Bottom Candidate & Copyright Strip -->
+        <div class="exam-bottom-strip">
+          <div class="strip-candidate">
+            <div class="strip-header">Thí sinh Sát hạch</div>
+            <div class="strip-candidate-body">
+              <div class="strip-avatar-box">
+                <img src="/images/avatar-silhouette.svg" alt="Thí sinh">
+              </div>
+              <div class="strip-candidate-text">
+                <div>SBD: <span id="candSbd">1</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Hạng: <span id="candCat">A1</span></div>
+                <div>Họ Và Tên: <span id="candName">THÍ SINH SỐ 1</span></div>
+                <div>Số CMT: <span id="candIdNum">0902367543278</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="strip-copyright">
+            <div class="strip-header">Thông tin bản quyền</div>
+            <div class="strip-copyright-body">
+              <svg class="copyright-badge" viewBox="0 0 100 100" role="img" aria-label="Biểu tượng mô phỏng A1/A">
+                <defs>
+                  <linearGradient id="simBadgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#1967d2"/>
+                    <stop offset="100%" stop-color="#0a2e8a"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="url(#simBadgeGrad)" stroke="#ffd700" stroke-width="4"/>
+                <circle cx="50" cy="50" r="39" fill="none" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="50" y="53" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffff00" text-anchor="middle">A1/A</text>
+                <text x="50" y="72" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">MÔ PHỎNG</text>
+              </svg>
+              <div class="strip-copyright-lines">
+                <strong>PHẦN MỀM MÔ PHỎNG SÁT HẠCH MÔ TÔ</strong>
+                <div>HỆ THỐNG TỰ ÔN LUYỆN LÝ THUYẾT GPLX</div>
+                <div style="margin-top:3px;">TỰ LUYỆN BỘ 600 CÂU HỎI - 2025</div>
+                <div>HẠNG A1 (≤125cm³) &amp; HẠNG A (&gt;125cm³)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Status Text -->
+        <div class="exam-footer-note">
+          Phần thi kết thúc khi hết thời gian hoặc khi thí sinh nhấn "Kết thúc".
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Timer + 1..25 Matrix + KẾT THÚC -->
+      <div class="exam-sidebar">
+        <div class="timer-box">
+          <span class="timer-label">THỜI GIAN CÒN LẠI:</span>
+          <span class="timer-value" id="timerDisplay">19:00</span>
+        </div>
+
+        <div class="question-matrix" id="questionMatrix">
+          <div class="q-col" id="matrixColLeft"></div>
+          <div class="q-col" id="matrixColRight"></div>
+        </div>
+
+        <button type="button" class="finish-btn" id="btnFinishExam">KẾT THÚC</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic Confirmation Dialog -->
+  <div class="classic-modal-backdrop" id="confirmModal">
+    <div class="classic-modal">
+      <div class="win-titlebar">
+        <span class="win-titlebar-text">Xác nhận kết thúc bài thi</span>
+        <button type="button" class="win-close-btn" id="btnModalClose">x</button>
+      </div>
+      <div class="classic-modal-body" id="confirmModalText">
+        Bạn có chắc chắn muốn kết thúc bài thi ngay bây giờ?
+      </div>
+      <div class="classic-modal-actions">
+        <button type="button" class="peach-btn" id="btnConfirmSubmit">Đồng ý kết thúc</button>
+        <button type="button" class="peach-btn" id="btnCancelSubmit">Làm bài tiếp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic Result Modal after Submit -->
+  <div class="classic-modal-backdrop" id="resultModal">
+    <div class="classic-result-modal">
+      <div class="win-titlebar">
+        <span class="win-titlebar-text">Kết quả sát hạch lý thuyết</span>
+        <button type="button" class="win-close-btn" id="btnResultModalClose" title="Về màn hình thông tin">x</button>
+      </div>
+      <div class="result-mini-banner">
+        <h3 class="result-mini-banner-title">KẾT QUẢ BÀI THI TRẮC NGHIỆM MÔ TÔ</h3>
+        <p class="result-mini-banner-sub" id="resultModalCategoryBanner">HẠNG GPLX: A1</p>
+      </div>
+      <div class="cyan-body" style="padding:14px 18px 16px 18px;">
+        <div class="classic-panel">
+          <div id="resultModalVerdict" class="verdict-badge verdict-pass">ĐẠT</div>
+          <div class="stat-grid">
+            <div><strong>Thí sinh (SBD):</strong> <span id="resultModalCandidate">-</span></div>
+            <div><strong>Thời gian làm bài:</strong> <span id="resultModalTime">00:00</span></div>
+            <div><strong>Số câu đúng:</strong> <span id="resultModalScore" style="font-weight:bold;">0/25</span></div>
+            <div><strong>Mức đạt hạng <span id="resultModalCatCode">A1</span>:</strong> <span id="resultModalPassRule">≥ 21/25</span></div>
+            <div><strong>Số câu sai:</strong> <span id="resultModalWrong" style="color:#cc0000;font-weight:bold;">0</span></div>
+            <div><strong>Chưa trả lời:</strong> <span id="resultModalUnanswered">0</span></div>
+          </div>
+          <div id="resultModalAlert" class="result-critical-ok"></div>
+        </div>
+        <div class="result-modal-actions">
+          <button type="button" class="peach-btn action-btn" id="btnViewDetailResult">Xem chi tiết bài thi</button>
+          <button type="button" class="peach-btn action-btn" id="btnRetryExam">Thi lại đề mới</button>
+          <button type="button" class="peach-btn action-btn" id="btnBackHome">Về thông tin thí sinh</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen Confetti Overlay (only when PASSED) -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script src="/js/exam.js"></script>
+</body>
+</html>

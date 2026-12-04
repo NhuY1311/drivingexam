@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thi trắc nghiệm lý thuyết trên máy tính - Ôn luyện Hạng A1 &amp; A</title>
+  <link rel="stylesheet" href="/css/classic-exam.css">
+</head>
+<body>
+  <div class="win-frame">
+    <!-- Classic Windows Title Bar -->
+    <div class="win-titlebar">
+      <span class="win-titlebar-text">Thi trắc nghiệm lý thuyết trên máy tính</span>
+      <button type="button" class="win-close-btn" id="btnWindowClose" title="Đặt lại">x</button>
+    </div>
+
+    <!-- Royal Blue Top Banner -->
+    <div class="exam-banner">
+      <svg class="exam-banner-logo" viewBox="0 0 120 120" role="img" aria-label="Logo SHLX Mô phỏng">
+        <defs>
+          <radialGradient id="shlxLogoGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#3a7be0"/>
+            <stop offset="100%" stop-color="#0a3399"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="#ffffff"/>
+        <circle cx="60" cy="60" r="52" fill="url(#shlxLogoGrad)" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="60" cy="60" r="36" fill="#ffffff"/>
+        <circle cx="60" cy="60" r="34" fill="#1247b8"/>
+        <!-- Perspective road icon -->
+        <path d="M27,76 Q52,55 82,42 L90,46 Q56,64 38,85 Z" fill="#ffffff"/>
+        <path d="M40,86 Q63,65 92,48 L95,55 Q68,74 52,92 Z" fill="#ffffff"/>
+        <path d="M35,80 Q58,61 86,45" stroke="#1247b8" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+        <path id="topArcShlx" d="M 18,60 A 42,42 0 1,1 102,60" fill="none"/>
+        <text font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" letter-spacing="0.8">
+          <textPath href="#topArcShlx" startOffset="50%" text-anchor="middle">SHLX • ÔN LUYỆN</textPath>
+        </text>
+        <rect x="28" y="75" width="64" height="14" rx="2" fill="#0a3399" stroke="#ffffff" stroke-width="1"/>
+        <text x="60" y="85" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#ffff00" text-anchor="middle">MÔ PHỎNG</text>
+      </svg>
+      <div class="exam-banner-titles">
+        <h1 class="exam-banner-vi">HỆ THỐNG ÔN LUYỆN SÁT HẠCH MÔ TÔ</h1>
+        <p class="exam-banner-en">MOTORCYCLE DRIVING THEORY PRACTICE SYSTEM</p>
+      </div>
+    </div>
+
+    <!-- Orange Exam Strip -->
+    <div class="orange-strip" id="orangeBannerText">
+      TỰ LUYỆN SÁT HẠCH LÝ THUYẾT &nbsp;MOTO =&gt; ĐỀ THI HẠNG: A1
+    </div>
+
+    <!-- Main Cyan Body -->
+    <div class="cyan-body">
+      <div class="top-form-layout">
+        <div class="form-col">
+          <div class="form-row">
+            <label class="form-label-serif" for="selectUnit">Đơn vị:</label>
+            <select id="selectUnit" class="classic-select classic-select-wide">
+              <option value="Trung tâm Đào tạo &SHLX">Trung tâm Đào tạo &amp;SHLX</option>
+              <option value="Trung tâm Sát hạch lái xe Hà Nội">Trung tâm Sát hạch lái xe Hà Nội</option>
+              <option value="Trung tâm Sát hạch lái xe TP.HCM">Trung tâm Sát hạch lái xe TP.HCM</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label-serif" for="selectCourse">Khóa:</label>
+            <select id="selectCourse" class="classic-select classic-select-med">
+              <option value="RANDOM">Tự Luyện Mô tô (Đề chuẩn 25 câu)</option>
+              <option value="CRITICAL_ONLY">Ôn tập câu điểm liệt</option>
+              <option value="RANDOM_600">Ngẫu nhiên từ bộ 600 câu (2025)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label-serif" for="inputSbd">Số báo danh:</label>
+            <div class="sbd-group">
+              <input type="text" id="inputSbd" class="classic-input sbd-input" value="1" maxlength="20">
+              <button type="button" id="btnCheckInfo" class="peach-btn check-btn">
+                Kiểm tra<br>thông tin thí<br>sinh
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label-sans" for="selectCategory">Hạng GPLX:</label>
+            <select id="selectCategory" class="classic-select classic-select-cat">
+              <option value="A1">Hạng A1</option>
+              <option value="A">Hạng A</option>
+              <option value="B1">Hạng B1</option>
+              <option value="B">Hạng B</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hint-col">
+          <fieldset class="hint-fieldset">
+            <legend class="hint-legend">Xin mời nhập</legend>
+            <ul class="hint-list" id="presetHintList">
+              <li data-sbd="1" data-cat="A1">Hạng A1: Số báo danh 1</li>
+              <li data-sbd="2" data-cat="A">Hạng A: Số báo danh 2</li>
+              <li data-sbd="3" data-cat="B1">Hạng B1: Số báo danh 3</li>
+              <li data-sbd="4" data-cat="B">Hạng B: Số báo danh 4</li>
+            </ul>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- Candidate Details -->
+      <div class="candidate-section">
+        <div class="avatar-frame">
+          <div class="avatar-inner">
+            <img src="/images/avatar-silhouette.svg" alt="Ảnh thí sinh">
+          </div>
+        </div>
+
+        <div class="candidate-fields">
+          <div class="info-row">
+            <span class="info-label">Loại GPLX:</span>
+            <span class="info-value" id="infoCategory">A1</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Họ tên:</span>
+            <span class="info-value" id="infoFullName">THÍ SINH SỐ 1</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Ngày sinh:</span>
+            <span class="info-value" id="infoBirthDate">08/08/1998</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Số CMT:</span>
+            <span class="info-value" id="infoIdNumber">0902367543278</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Địa chỉ:</span>
+            <span class="info-value" id="infoAddress">VIỆT NAM</span>
+          </div>
+          <div class="info-row" style="margin-top:6px;">
+            <span class="info-label">Quy định hạng:</span>
+            <span class="info-value" id="infoCategoryDesc" style="font-size:13.5px;font-weight:normal;line-height:1.35;color:#002b80;">
+              Cấp cho người lái xe mô tô hai bánh có dung tích xi-lanh đến 125 cm³ hoặc có công suất động cơ điện đến 11 kW. (Đạt ≥ 21/25, 0 điểm liệt)
+            </span>
+          </div>
+
+          <!-- Shown only when user enters a brand-new SBD not yet in DB -->
+          <div class="inline-edit-panel" id="newCandidatePanel">
+            <div style="font-size:12.5px;font-weight:bold;color:#002b6b;margin-bottom:6px;">
+              Chưa có thông tin thí sinh cho SBD này — nhập thông tin để lưu:
+            </div>
+            <div class="inline-edit-grid">
+              <div>
+                <label for="editFullName">Họ tên</label>
+                <input type="text" id="editFullName" placeholder="VD: NGUYỄN VĂN A">
+              </div>
+              <div>
+                <label for="editBirthDate">Ngày sinh</label>
+                <input type="text" id="editBirthDate" placeholder="DD/MM/YYYY" value="01/01/2000">
+              </div>
+              <div>
+                <label for="editIdNumber">Số CMT / CCCD</label>
+                <input type="text" id="editIdNumber" placeholder="0902367543278">
+              </div>
+              <div>
+                <label for="editAddress">Địa chỉ</label>
+                <input type="text" id="editAddress" value="VIỆT NAM">
+              </div>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px;">
+              <button type="button" class="peach-btn" id="btnSaveCandidate" style="padding:4px 12px;font-size:12.5px;">Lưu thí sinh</button>
+              <button type="button" class="peach-btn" id="btnCancelEdit" style="padding:4px 10px;font-size:12.5px;">Đóng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-msg" id="homeStatusMsg"></div>
+
+      <!-- Bottom 3 Classic Action Buttons -->
+      <div class="bottom-buttons">
+        <button type="button" id="btnStartExam" class="peach-btn action-btn">Vào Ôn luyện</button>
+        <button type="button" id="btnReviewHistory" class="peach-btn action-btn">Xem lại bài thi</button>
+        <button type="button" id="btnCancelForm" class="peach-btn action-btn action-btn-cancel">Hủy bỏ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/home.js"></script>
+</body>
+</html>

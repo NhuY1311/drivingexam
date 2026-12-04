@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xem lại bài thi - Lịch sử ôn luyện</title>
+  <link rel="stylesheet" href="/css/classic-exam.css">
+</head>
+<body>
+  <div class="win-frame win-frame-wide">
+    <div class="win-titlebar">
+      <span class="win-titlebar-text">Xem lại bài thi - Lịch sử sát hạch lý thuyết</span>
+      <button type="button" class="win-close-btn" id="btnHistoryClose" title="Về trang chủ">x</button>
+    </div>
+
+    <div class="exam-banner">
+      <svg class="exam-banner-logo" viewBox="0 0 120 120" role="img" aria-label="Logo SHLX Mô phỏng">
+        <defs>
+          <radialGradient id="shlxLogoGradHist" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#3a7be0"/>
+            <stop offset="100%" stop-color="#0a3399"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="#ffffff"/>
+        <circle cx="60" cy="60" r="52" fill="url(#shlxLogoGradHist)" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="60" cy="60" r="36" fill="#ffffff"/>
+        <circle cx="60" cy="60" r="34" fill="#1247b8"/>
+        <path d="M27,76 Q52,55 82,42 L90,46 Q56,64 38,85 Z" fill="#ffffff"/>
+        <path d="M40,86 Q63,65 92,48 L95,55 Q68,74 52,92 Z" fill="#ffffff"/>
+        <path d="M35,80 Q58,61 86,45" stroke="#1247b8" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+        <path id="topArcShlxHist" d="M 18,60 A 42,42 0 1,1 102,60" fill="none"/>
+        <text font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" letter-spacing="0.8">
+          <textPath href="#topArcShlxHist" startOffset="50%" text-anchor="middle">SHLX • ÔN LUYỆN</textPath>
+        </text>
+        <rect x="28" y="75" width="64" height="14" rx="2" fill="#0a3399" stroke="#ffffff" stroke-width="1"/>
+        <text x="60" y="85" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#ffff00" text-anchor="middle">MÔ PHỎNG</text>
+      </svg>
+      <div class="exam-banner-titles">
+        <h1 class="exam-banner-vi">HỆ THỐNG ÔN LUYỆN SÁT HẠCH MÔ TÔ</h1>
+        <p class="exam-banner-en">MOTORCYCLE DRIVING THEORY PRACTICE SYSTEM</p>
+      </div>
+    </div>
+
+    <div class="orange-strip">
+      XEM LẠI BÀI THI - DANH SÁCH LƯỢT ÔN LUYỆN ĐÃ LƯU
+    </div>
+
+    <div class="cyan-body">
+      <div class="filter-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label for="filterSbd" style="font-weight:bold;color:#002277;">Lọc theo Số báo danh:</label>
+          <input type="text" id="filterSbd" class="classic-input" style="width:120px;" placeholder="Để trống = tất cả">
+          <button type="button" class="peach-btn" id="btnFilterHistory">Tìm kiếm</button>
+          <button type="button" class="peach-btn" id="btnShowAllHistory">Hiện tất cả</button>
+        </div>
+
+        <a href="/" class="peach-btn">Quay về màn hình chính</a>
+      </div>
+
+      <div class="classic-panel" style="padding:0;overflow-x:auto;">
+        <table class="classic-table">
+          <thead>
+            <tr>
+              <th>Lượt #</th>
+              <th>SBD</th>
+              <th>Họ và tên</th>
+              <th>Hạng</th>
+              <th>Bộ đề / Hình thức</th>
+              <th>Thời gian nộp</th>
+              <th>Điểm</th>
+              <th>Điểm liệt sai</th>
+              <th>Kết quả</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr><td colspan="10" style="text-align:center;">Đang tải dữ liệu...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/history.js"></script>
+</body>
+</html>

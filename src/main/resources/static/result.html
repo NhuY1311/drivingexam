@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả sát hạch lý thuyết - Hạng A1</title>
+  <link rel="stylesheet" href="/css/classic-exam.css">
+</head>
+<body>
+  <div class="win-frame win-frame-wide">
+    <div class="win-titlebar">
+      <span class="win-titlebar-text">Kết quả thi trắc nghiệm lý thuyết trên máy tính</span>
+      <button type="button" class="win-close-btn" id="btnCloseToHome" title="Về trang chủ">x</button>
+    </div>
+
+    <div class="exam-banner">
+      <svg class="exam-banner-logo" viewBox="0 0 120 120" role="img" aria-label="Logo SHLX Mô phỏng">
+        <defs>
+          <radialGradient id="shlxLogoGradRes" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#3a7be0"/>
+            <stop offset="100%" stop-color="#0a3399"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="#ffffff"/>
+        <circle cx="60" cy="60" r="52" fill="url(#shlxLogoGradRes)" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="60" cy="60" r="36" fill="#ffffff"/>
+        <circle cx="60" cy="60" r="34" fill="#1247b8"/>
+        <path d="M27,76 Q52,55 82,42 L90,46 Q56,64 38,85 Z" fill="#ffffff"/>
+        <path d="M40,86 Q63,65 92,48 L95,55 Q68,74 52,92 Z" fill="#ffffff"/>
+        <path d="M35,80 Q58,61 86,45" stroke="#1247b8" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+        <path id="topArcShlxRes" d="M 18,60 A 42,42 0 1,1 102,60" fill="none"/>
+        <text font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" letter-spacing="0.8">
+          <textPath href="#topArcShlxRes" startOffset="50%" text-anchor="middle">SHLX • ÔN LUYỆN</textPath>
+        </text>
+        <rect x="28" y="75" width="64" height="14" rx="2" fill="#0a3399" stroke="#ffffff" stroke-width="1"/>
+        <text x="60" y="85" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#ffff00" text-anchor="middle">MÔ PHỎNG</text>
+      </svg>
+      <div class="exam-banner-titles">
+        <h1 class="exam-banner-vi">HỆ THỐNG ÔN LUYỆN SÁT HẠCH MÔ TÔ</h1>
+        <p class="exam-banner-en">MOTORCYCLE DRIVING THEORY PRACTICE SYSTEM</p>
+      </div>
+    </div>
+
+    <div class="orange-strip" id="resultOrangeBanner">
+      KẾT QUẢ BÀI THI SÁT HẠCH LÝ THUYẾT =&gt; HẠNG: A1
+    </div>
+
+    <div class="cyan-body">
+      <div class="result-summary-grid">
+        <!-- Candidate Info Box -->
+        <div class="classic-panel">
+          <div class="classic-panel-title">Thông tin thí sinh</div>
+          <div style="display:flex;gap:14px;align-items:center;">
+            <div class="avatar-frame" style="width:90px;padding:6px 0;">
+              <div class="avatar-inner" style="height:82px;">
+                <img src="/images/avatar-silhouette.svg" alt="Thí sinh" style="width:64px;height:64px;">
+              </div>
+            </div>
+            <div style="font-size:14.5px;line-height:1.65;color:#002b80;">
+              <div><strong>Số báo danh:</strong> <span id="resSbd">-</span> &nbsp;|&nbsp; <strong>Hạng:</strong> <span id="resCategory">A1</span></div>
+              <div><strong>Họ và tên:</strong> <span id="resFullName">-</span></div>
+              <div><strong>Ngày sinh:</strong> <span id="resBirthDate">-</span></div>
+              <div><strong>Số CMT/CCCD:</strong> <span id="resIdNumber">-</span></div>
+              <div><strong>Đề thi:</strong> <span id="resExamTitle">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score & Pass/Fail Verdict -->
+        <div class="classic-panel">
+          <div class="classic-panel-title">Kết quả chấm điểm</div>
+          <div id="verdictBadge" class="verdict-badge verdict-pass">ĐANG TẢI...</div>
+          <div class="stat-grid">
+            <div><strong>Số câu đúng:</strong> <span id="resCorrect" style="color:#007a00;font-weight:bold;">0</span></div>
+            <div><strong>Số câu sai:</strong> <span id="resWrong" style="color:#cc0000;font-weight:bold;">0</span></div>
+            <div><strong>Chưa trả lời:</strong> <span id="resUnanswered">0</span></div>
+            <div><strong>Câu điểm liệt sai:</strong> <span id="resCriticalWrong" style="color:#cc0000;font-weight:bold;">0</span></div>
+            <div><strong>Yêu cầu đạt:</strong> <span id="resPassRule">≥ 21/25 và 0 điểm liệt</span></div>
+            <div><strong>Thời gian làm bài:</strong> <span id="resTimeSpent">00:00</span></div>
+          </div>
+          <div id="resFailReason" style="margin-top:8px;color:#b80000;font-weight:bold;font-size:13.5px;"></div>
+        </div>
+      </div>
+
+      <!-- Filter & Navigation -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab active" data-filter="all">Tất cả câu hỏi</button>
+          <button type="button" class="filter-tab" data-filter="wrong">Câu sai / chưa làm</button>
+          <button type="button" class="filter-tab" data-filter="correct">Câu đúng</button>
+          <button type="button" class="filter-tab" data-filter="critical">Câu điểm liệt</button>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="peach-btn" id="btnRetryNew">Thi lại đề mới</button>
+          <a href="/history.html" id="btnGoHistory" class="peach-btn">Lịch sử bài thi</a>
+          <a href="/" class="peach-btn">Về trang thông tin</a>
+        </div>
+      </div>
+
+      <!-- Detailed Question Review List -->
+      <div id="reviewListContainer"></div>
+    </div>
+  </div>
+
+  <script src="/js/result.js"></script>
+</body>
+</html>
