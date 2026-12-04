@@ -2,6 +2,9 @@
 
 Ứng dụng web thi thử bằng lái xe chuẩn **Bộ 600 câu hỏi Cục Cảnh sát giao thông - Bộ Công an (Hà Nội - 2025)** xây dựng bằng **Java Spring Boot + HTML/CSS/JavaScript thuần + MySQL/TiDB Cloud**, giữ nguyên phong cách giao diện phần mềm sát hạch cổ điển trên máy tính.
 
+## Trải nghiệm trực tuyến (Railway)
+- **Website**: https://driving-exam-a1-production.up.railway.app
+
 ## Quy định hạng bằng & Cấu trúc bộ đề 2025
 - **Hạng A1**: Cấp cho người lái xe mô tô hai bánh có dung tích xi-lanh đến 125 cm³ hoặc có công suất động cơ điện đến 11 kW.
   - Đề thi 25 câu / 19 phút, **đạt khi đúng ≥ 21/25 câu và không sai câu điểm liệt**.
